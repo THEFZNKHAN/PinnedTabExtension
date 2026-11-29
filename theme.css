@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --bg: #15171c;
+  --surface: #1d2027;
+  --surface-2: #252932;
+  --border: #2e333d;
+  --text: #e6e8ec;
+  --muted: #8b919c;
+  --accent: #6f95ff;
+  --green: #3ecf8e;
+  --danger: #f2706b;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+
+button {
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+button:hover { border-color: #3d4350; background: #2c313b; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0d1020; font-weight: 600; }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+button.ghost:hover { background: var(--surface-2); color: var(--text); }
+
+input[type="text"], input[type="url"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  min-width: 0;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+[hidden] { display: none !important; }

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Pin Presets",
+  "version": "1.0.0",
+  "description": "Manage named sets of pinned tabs and toggle any of them open or closed in one click.",
+  "permissions": ["tabs", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Pin Presets",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-default": {
+      "suggested_key": { "default": "Alt+Shift+W" },
+      "description": "Toggle the default preset"
+    }
+  }
+}
