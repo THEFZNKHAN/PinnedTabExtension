@@ -12,10 +12,10 @@
     <h1>Pin Presets</h1>
 
     <section class="card">
-      <label class="switch-row">
+      <label class="setting">
         <span>
-          <strong id="match-label">Match by domain/origin</strong>
-          <span id="match-desc" class="muted"></span>
+          <span id="match-label" class="setting-title">Match by domain/origin</span>
+          <span id="match-desc" class="setting-desc"></span>
         </span>
         <input id="match-by-origin" type="checkbox" class="switch">
       </label>
@@ -23,15 +23,15 @@
 
     <div class="section-head">
       <h2>Presets</h2>
-      <button id="new-preset" class="primary">New preset</button>
+      <button id="new-preset" class="primary" data-icon="plus">New preset</button>
     </div>
     <p id="error" class="error" hidden></p>
     <div id="presets"></div>
     <p id="no-presets" class="muted" hidden>No presets yet. Create one, or capture your pinned tabs from the toolbar popup.</p>
 
-    <p class="muted footnote">
-      Keyboard shortcut for the ★ default preset: <span id="shortcut"></span> ·
-      <a href="#" id="shortcuts-link">change it</a>
+    <p class="footnote">
+      <span id="shortcut"></span>
+      <a href="#" id="shortcuts-link">Change shortcut</a>
     </p>
   </main>
   <script type="module" src="options.js"></script>
