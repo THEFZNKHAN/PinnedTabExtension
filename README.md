@@ -44,11 +44,11 @@ Open Options from the gear icon in the popup, or from the extension’s entry on
 - Choose which preset is the default. Deleting the default preset makes the first remaining preset the default.
 - Switch matching between **domain/origin** and **exact URL** (see below).
 
-### Keyboard shortcut
+### Keyboard shortcuts
 
-`Alt+Shift+W` toggles the default preset in the focused window. If that combination is already taken, Chrome leaves the command unbound until you set one.
+`Alt+Shift+P` pins the tab you are looking at. A tab that is already pinned stays pinned. `Alt+Shift+W` toggles the default preset in the focused window. If a combination is already taken, Chrome leaves that command unbound until you set one.
 
-Change it at `chrome://extensions/shortcuts`, or from the shortcut link at the bottom of Options. The popup footer shows the binding that is actually set, and the name of the preset it toggles.
+Change either binding at `chrome://extensions/shortcuts`, or from the shortcut link at the bottom of Options. The popup footer shows the bindings that are actually set, and the name of the preset the second one toggles.
 
 ## How a preset decides what to open and close
 

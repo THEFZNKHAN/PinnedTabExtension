@@ -205,9 +205,14 @@ $('shortcuts-link').addEventListener('click', (e) => {
   chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 });
 
-const [command] = (await chrome.commands.getAll()).filter((c) => c.name === 'toggle-default');
-$('shortcut').replaceChildren(...(command?.shortcut
-  ? [h('kbd', {}, command.shortcut), ' toggles your default preset']
+const commands = Object.fromEntries((await chrome.commands.getAll()).map((c) => [c.name, c]));
+const pinCommand = commands['pin-current-tab'];
+const toggleCommand = commands['toggle-default'];
+$('pin-shortcut').replaceChildren(...(pinCommand?.shortcut
+  ? [h('kbd', {}, pinCommand.shortcut), 'pins the current tab']
+  : ['No shortcut set to pin the current tab']));
+$('shortcut').replaceChildren(...(toggleCommand?.shortcut
+  ? [h('kbd', {}, toggleCommand.shortcut), 'toggles your default preset']
   : ['No shortcut set for the default preset']));
 
 chrome.storage.onChanged.addListener((_changes, area) => { if (area === 'sync') render(); });

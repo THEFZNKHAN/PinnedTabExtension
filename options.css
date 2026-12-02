@@ -93,6 +93,8 @@ h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
 .urls:empty + .add-row { border-top: 0; }
 .add-row input { flex: 1 1 200px; }
 
-.footnote { display: flex; align-items: center; gap: 8px; margin-top: 32px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.footnote { display: grid; gap: 4px; margin-top: 32px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.footnote p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.footnote a { justify-self: start; margin-top: 4px; }
 .footnote a { color: var(--text-2); text-decoration: none; }
 .footnote a:hover { color: var(--text); text-decoration: underline; }

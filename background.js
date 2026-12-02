@@ -35,7 +35,23 @@ chrome.storage.onChanged.addListener(scheduleBadge);
 chrome.runtime.onStartup.addListener(scheduleBadge);
 chrome.runtime.onInstalled.addListener(scheduleBadge);
 
+async function pinCurrentTab() {
+  const windowId = await focusedWindowId();
+  if (windowId == null) return;
+  const [tab] = await chrome.tabs.query({ active: true, windowId });
+  if (!tab || tab.pinned) return;
+  try {
+    await chrome.tabs.update(tab.id, { pinned: true });
+  } catch {
+    // Some tabs, such as DevTools, cannot be pinned.
+  }
+}
+
 chrome.commands.onCommand.addListener(async (command) => {
+  if (command === 'pin-current-tab') {
+    await pinCurrentTab();
+    return;
+  }
   if (command !== 'toggle-default') return;
   const { presets } = await loadState();
   const preset = presets.find((p) => p.isDefault);

@@ -10,7 +10,9 @@ const MAX_STRIP = 7; // pinned-tab squares that fit in one row
 fillIcons();
 
 const windowId = (await chrome.windows.getCurrent()).id;
-const [command] = (await chrome.commands.getAll()).filter((c) => c.name === 'toggle-default');
+const commands = Object.fromEntries((await chrome.commands.getAll()).map((c) => [c.name, c]));
+const pinCommand = commands['pin-current-tab'];
+const toggleCommand = commands['toggle-default'];
 
 function showMessage(text, isError = false) {
   const el = $('message');
@@ -52,13 +54,14 @@ async function render() {
 
   // Name the preset the shortcut toggles, as bound (the user may have changed it).
   const preset = presets.find((p) => p.isDefault);
-  const hint = $('hint');
-  hint.hidden = !preset;
-  if (preset) {
-    hint.replaceChildren(...(command?.shortcut
-      ? [h('kbd', {}, command.shortcut), 'toggles', h('strong', {}, preset.name)]
-      : ['No shortcut set for', h('strong', {}, preset.name)]));
-  }
+  $('hint').replaceChildren(
+    ...(pinCommand?.shortcut
+      ? [h('p', {}, h('kbd', {}, pinCommand.shortcut), 'pins this tab')]
+      : [h('p', {}, 'No shortcut set to pin this tab')]),
+    ...(preset ? [h('p', {}, ...(toggleCommand?.shortcut
+      ? [h('kbd', {}, toggleCommand.shortcut), 'toggles', h('strong', {}, preset.name)]
+      : ['No shortcut set for', h('strong', {}, preset.name)]))] : []),
+  );
 }
 
 async function toggle(id, button) {

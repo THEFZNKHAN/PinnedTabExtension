@@ -60,13 +60,13 @@ h1 { flex: 1; margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
 .empty a:hover { color: var(--text); text-decoration: underline; }
 
 footer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  gap: 6px;
   padding: 12px 16px;
   border-top: 1px solid var(--hairline);
   font-size: 12px;
   line-height: 16px;
   color: var(--muted);
 }
+footer p { display: flex; align-items: center; gap: 8px; margin: 0; }
 footer strong { font-weight: 500; color: var(--text-2); }
