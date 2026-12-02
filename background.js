@@ -35,13 +35,13 @@ chrome.storage.onChanged.addListener(scheduleBadge);
 chrome.runtime.onStartup.addListener(scheduleBadge);
 chrome.runtime.onInstalled.addListener(scheduleBadge);
 
-async function pinCurrentTab() {
+async function togglePinCurrentTab() {
   const windowId = await focusedWindowId();
   if (windowId == null) return;
   const [tab] = await chrome.tabs.query({ active: true, windowId });
-  if (!tab || tab.pinned) return;
+  if (!tab) return;
   try {
-    await chrome.tabs.update(tab.id, { pinned: true });
+    await chrome.tabs.update(tab.id, { pinned: !tab.pinned });
   } catch {
     // Some tabs, such as DevTools, cannot be pinned.
   }
@@ -49,7 +49,7 @@ async function pinCurrentTab() {
 
 chrome.commands.onCommand.addListener(async (command) => {
   if (command === 'pin-current-tab') {
-    await pinCurrentTab();
+    await togglePinCurrentTab();
     return;
   }
   if (command !== 'toggle-default') return;

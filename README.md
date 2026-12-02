@@ -46,7 +46,7 @@ Open Options from the gear icon in the popup, or from the extension’s entry on
 
 ### Keyboard shortcuts
 
-`Alt+Shift+P` pins the tab you are looking at. A tab that is already pinned stays pinned. `Alt+Shift+W` toggles the default preset in the focused window. If a combination is already taken, Chrome leaves that command unbound until you set one.
+`Alt+Shift+P` pins the tab you are looking at, and unpins it when that tab is already pinned. `Alt+Shift+W` toggles the default preset in the focused window. If a combination is already taken, Chrome leaves that command unbound until you set one.
 
 Change either binding at `chrome://extensions/shortcuts`, or from the shortcut link at the bottom of Options. The popup footer shows the bindings that are actually set, and the name of the preset the second one toggles.
 

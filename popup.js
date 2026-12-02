@@ -56,8 +56,8 @@ async function render() {
   const preset = presets.find((p) => p.isDefault);
   $('hint').replaceChildren(
     ...(pinCommand?.shortcut
-      ? [h('p', {}, h('kbd', {}, pinCommand.shortcut), 'pins this tab')]
-      : [h('p', {}, 'No shortcut set to pin this tab')]),
+      ? [h('p', {}, h('kbd', {}, pinCommand.shortcut), 'pins or unpins this tab')]
+      : [h('p', {}, 'No shortcut set to pin or unpin this tab')]),
     ...(preset ? [h('p', {}, ...(toggleCommand?.shortcut
       ? [h('kbd', {}, toggleCommand.shortcut), 'toggles', h('strong', {}, preset.name)]
       : ['No shortcut set for', h('strong', {}, preset.name)]))] : []),
